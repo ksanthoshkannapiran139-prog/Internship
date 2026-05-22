@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Master Java concepts and operators with this interactive, premium, gamified coding portal. Learn pillars, simulate JVM compilation, execute operator code, and solve visual logic puzzles.">
+    <title>Java Mastery & Interactive Operators Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+    <!-- CONFETTI CANVAS EFFECT -->
+    <div id="confetti-container" class="confetti-container"></div>
+
+    <!-- --- HEADER AND NAVIGATION --- -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo-section" id="logo-refresh" role="banner">
+                <div class="logo-icon">☕</div>
+                <span class="logo-text text-gradient-primary">JavaCore</span>
+            </div>
+            
+            <nav class="nav-tabs" aria-label="Main Navigation">
+                <button class="nav-tab-btn active" id="tab-intro" data-target="intro-section" aria-selected="true" role="tab">
+                    <span>📖</span> Introduction
+                </button>
+                <button class="nav-tab-btn" id="tab-operators" data-target="operators-section" aria-selected="false" role="tab">
+                    <span>⚡</span> Java Operators
+                </button>
+                <button class="nav-tab-btn" id="tab-arena" data-target="arena-section" aria-selected="false" role="tab">
+                    <span>🎯</span> Mastery Arena
+                </button>
+            </nav>
+
+            <div class="header-actions">
+                <div class="xp-badge" id="xp-badge" aria-live="polite">
+                    <span>⭐</span> <span id="xp-value">0</span> XP
+                </div>
+                <button class="theme-toggle" id="theme-btn" aria-label="Toggle light/dark theme" title="Switch Theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- MAIN PORTAL BODY --- -->
+    <main class="container main-content">
+
+        <!-- ================= SECTION 1: JAVA INTRODUCTION ================= -->
+        <section id="intro-section" class="content-section active" role="tabpanel" aria-labelledby="tab-intro">
+            <!-- Hero Grid -->
+            <div class="intro-grid">
+                <div class="hero-content">
+                    <span class="section-tag">Start Your Journey</span>
+                    <h1 class="text-gradient-primary" style="font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin: 0.5rem 0;">
+                        Unleash the Power <br>of Java Development
+                    </h1>
+                    <p class="hero-subtitle">
+                        Java is a powerful, secure, class-based, object-oriented programming language designed to have as few implementation dependencies as possible. Dive into the language that powers billions of devices globally.
+                    </p>
+                    <div class="hero-actions-container">
+                        <button class="btn btn-primary" id="hero-explore-btn">
+                            Explore Java Operators ⚡
+                        </button>
+                        <button class="btn btn-secondary" id="hero-practice-btn">
+                            Practice in Mastery Arena 🎯
+                        </button>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>3B+</h3>
+                            <p>Devices Run Java</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>#1</h3>
+                            <p>Enterprise Standard</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>WORA</h3>
+                            <p>Write Once, Run Anywhere</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual-wrapper">
+                    <img src="assets/java_hero.png" alt="Futuristic interactive illustration representing Java cybernetics" class="hero-visual" id="hero-img">
+                </div>
+            </div>
+
+            <!-- Pillars of Java -->
+            <div class="section-title-wrapper">
+                <span class="section-tag">Core Architecture</span>
+                <h2 class="section-title">The Four Pillars of Java</h2>
+            </div>
+            
+            <div class="pillars-grid">
+                <div class="glass-card pillar-card">
+                    <div class="pillar-icon">📦</div>
+                    <h3>Object-Oriented</h3>
+                    <p>Everything in Java is an Object. This supports clean modularity, code reuse, extensibility, and simplified enterprise design architectures.</p>
+                </div>
+                <div class="glass-card pillar-card">
+                    <div class="pillar-icon">🌐</div>
+                    <h3>Platform Independent</h3>
+                    <p>Unlike languages compiled into machine-specific code, Java compiles into platform-neutral Bytecode, executed anywhere via a Virtual Machine (JVM).</p>
+                </div>
+                <div class="glass-card pillar-card">
+                    <div class="pillar-icon">🔒</div>
+                    <h3>Secure & Robust</h3>
+                    <p>With features like automatic memory management (Garbage Collection) and compile-time type-safety checks, Java prevents memory corruption and unauthorized breaches.</p>
+                </div>
+                <div class="glass-card pillar-card">
+                    <div class="pillar-icon">🚀</div>
+                    <h3>High Performance</h3>
+                    <p>Java leverages advanced Just-In-Time (JIT) compilers that dynamically translate hot bytecode chunks into blazing-fast native processor instructions.</p>
+                </div>
+            </div>
+
+            <!-- WORA Interactive Compiler Simulation -->
+            <div class="glass-card simulator-card">
+                <div class="sim-headline">
+                    <span class="section-tag" style="color: var(--accent-cyan);">WORA Pipeline Simulator</span>
+                    <h3>See How "Write Once, Run Anywhere" Works</h3>
+                    <p>Click compile to watch your Java source code travel through the compilation and execution pipeline to run dynamically on multiple platforms.</p>
+                </div>
+
+                <div class="pipeline-flow" id="pipeline-timeline">
+                    <!-- Step 1 -->
+                    <div class="flow-step" id="step-source">
+                        <div class="step-bubble">📄</div>
+                        <div class="step-label">1. Java Source</div>
+                        <div class="step-desc">Write HelloWorld.java</div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flow-step" id="step-compile">
+                        <div class="step-bubble">⚙️</div>
+                        <div class="step-label">2. Compilation</div>
+                        <div class="step-desc">Run javac compiler</div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flow-step" id="step-bytecode">
+                        <div class="step-bubble">💾</div>
+                        <div class="step-label">3. JVM Bytecode</div>
+                        <div class="step-desc">Create HelloWorld.class</div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flow-step" id="step-execute">
+                        <div class="step-bubble">💻</div>
+                        <div class="step-label">4. JVM Execution</div>
+                        <div class="step-desc">Run via platform JVM</div>
+                    </div>
+
+                    <!-- Flow lines -->
+                    <div class="flow-line-bg"></div>
+                    <div class="flow-line-progress" id="flow-progress-line"></div>
+                </div>
+
+                <!-- Simulation Output Box -->
+                <div class="sim-preview-box" id="sim-output-box">
+                    <span class="preview-badge" id="sim-badge-type">source code</span>
+                    <div id="sim-output-text">Select code to begin...</div>
+                </div>
+
+                <div class="platform-grid" id="sim-platform-grid">
+                    <div class="platform-box" id="platform-win">🏁 Windows JVM</div>
+                    <div class="platform-box" id="platform-mac">🍎 macOS JVM</div>
+                    <div class="platform-box" id="platform-linux">🐧 Linux JVM</div>
+                </div>
+
+                <div class="sim-actions">
+                    <button class="btn btn-primary" id="sim-run-btn">🚀 Start Compilation Pipeline</button>
+                    <button class="btn btn-secondary" id="sim-reset-btn">🔄 Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: JAVA OPERATORS ================= -->
+        <section id="operators-section" class="content-section" role="tabpanel" aria-labelledby="tab-operators">
+            <div class="section-title-wrapper">
+                <span class="section-tag">Reference Catalog</span>
+                <h2 class="section-title">Java Operators & Interactive Playground</h2>
+            </div>
+
+            <div class="operator-layout">
+                <!-- Sidebar Menu -->
+                <aside class="glass-card operator-sidebar">
+                    <div class="sidebar-title">Categories</div>
+                    <ul class="operator-menu" role="menu">
+                        <li><button class="operator-menu-btn active" data-category="arithmetic">Arithmetic Operators <span>➕</span></button></li>
+                        <li><button class="operator-menu-btn" data-category="relational">Relational Operators <span>🤝</span></button></li>
+                        <li><button class="operator-menu-btn" data-category="logical">Logical Operators <span>🧠</span></button></li>
+                        <li><button class="operator-menu-btn" data-category="assignment">Assignment Operators <span>📝</span></button></li>
+                        <li><button class="operator-menu-btn" data-category="unary">Unary Operators <span>🔢</span></button></li>
+                        <li><button class="operator-menu-btn" data-category="bitwise">Bitwise Operators <span>🤖</span></button></li>
+                        <li><button class="operator-menu-btn" data-category="ternary">Ternary Operator <span>❓</span></button></li>
+                    </ul>
+                </aside>
+
+                <!-- Detailed Content Pane -->
+                <div class="operator-content-pane">
+                    <!-- dynamic content wrapper -->
+                    <div class="glass-card op-intro-card" id="op-intro-card">
+                        <h2 id="op-category-title">Arithmetic Operators</h2>
+                        <p id="op-category-desc">Arithmetic operators are used in mathematical expressions in the exact same way they are used in algebra.</p>
+                    </div>
+
+                    <!-- Operator Cheatsheet table -->
+                    <div class="glass-card op-table-wrapper">
+                        <table class="op-table" id="op-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>Operator</th>
+                                    <th>Name</th>
+                                    <th>Syntax Example</th>
+                                    <th>Evaluation Result</th>
+                                </tr>
+                            </thead>
+                            <tbody id="op-table-body">
+                                <!-- filled dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Interactive Code Simulator -->
+                    <div class="glass-card ide-card">
+                        <div class="ide-header">
+                            <div class="ide-dots">
+                                <div class="ide-dot ide-dot-red"></div>
+                                <div class="ide-dot ide-dot-yellow"></div>
+                                <div class="ide-dot ide-dot-green"></div>
+                            </div>
+                            <span class="ide-tab">Main.java</span>
+                            <div style="width: 50px;"></div>
+                        </div>
+
+                        <div class="ide-editor-container">
+                            <pre class="ide-editor-code" id="ide-editor-code">
+<span class="keyword">public class</span> <span class="type">Main</span> {
+    <span class="keyword">public static void</span> <span class="method">main</span>(<span class="type">String</span>[] args) {
+        <span class="comment">// Arithmetic Operator Simulation</span>
+        <span class="type">int</span> a = <span class="value">10</span>;
+        <span class="type">int</span> b = <span class="value">3</span>;
+        
+        <span class="type">int</span> sum = a + b;
+        <span class="type">int</span> mod = a % b;
+        
+        <span class="type">System</span>.out.println(<span class="value">"Sum (a + b) = "</span> + sum);
+        <span class="type">System</span>.out.println(<span class="value">"Remainder (a % b) = "</span> + mod);
+    }
+}</pre>
+                        </div>
+
+                        <div class="ide-run-panel">
+                            <button class="btn btn-primary" id="run-code-btn">
+                                <span>▶</span> Run Code Simulation
+                            </button>
+                        </div>
+
+                        <!-- Virtual Command Console -->
+                        <div class="ide-console" id="ide-console">
+                            <div class="console-line"><span class="console-prompt">&gt;</span> Ready. Press 'Run Code Simulation' to see standard output in this interactive container.</div>
+                        </div>
+                    </div>
+
+                    <!-- Operator Precedence reference sheet -->
+                    <div class="glass-card precedence-card">
+                        <h3>⚡ Operator Precedence Cheat Sheet</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            When multiple operators appear in a single Java expression, they are evaluated based on precedence hierarchy (from highest to lowest). Operators with identical precedence levels are evaluated in accordance with their associativity direction (usually Left-to-Right).
+                        </p>
+                        <div class="op-table-wrapper">
+                            <table class="op-table">
+                                <thead>
+                                    <tr>
+                                        <th>Precedence Tier</th>
+                                        <th>Operators</th>
+                                        <th>Associativity</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>1 (Highest)</strong></td>
+                                        <td><span class="op-symbol-badge">.</span> <span class="op-symbol-badge">()</span> <span class="op-symbol-badge">[]</span></td>
+                                        <td>Left to right</td>
+                                        <td>Member access, parenthesis grouping, array subscripting</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2</strong></td>
+                                        <td><span class="op-symbol-badge">++</span> <span class="op-symbol-badge">--</span> <span class="op-symbol-badge">!</span> <span class="op-symbol-badge">~</span></td>
+                                        <td>Right to left</td>
+                                        <td>Unary prefix/postfix increment, logical NOT, bitwise complement</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>3</strong></td>
+                                        <td><span class="op-symbol-badge">*</span> <span class="op-symbol-badge">/</span> <span class="op-symbol-badge">%</span></td>
+                                        <td>Left to right</td>
+                                        <td>Multiplicative math (multiplication, division, modulus)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>4</strong></td>
+                                        <td><span class="op-symbol-badge">+</span> <span class="op-symbol-badge">-</span></td>
+                                        <td>Left to right</td>
+                                        <td>Additive math (addition, subtraction, string concatenation)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>5</strong></td>
+                                        <td><span class="op-symbol-badge">&lt;&lt;</span> <span class="op-symbol-badge">&gt;&gt;</span> <span class="op-symbol-badge">&gt;&gt;&gt;</span></td>
+                                        <td>Left to right</td>
+                                        <td>Bitwise bit shifts (left shift, arithmetic right shift, logical right shift)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>6</strong></td>
+                                        <td><span class="op-symbol-badge">&lt;</span> <span class="op-symbol-badge">&lt;=</span> <span class="op-symbol-badge">&gt;</span> <span class="op-symbol-badge">&gt;=</span> <span class="op-symbol-badge">instanceof</span></td>
+                                        <td>Left to right</td>
+                                        <td>Relational inequality assertions</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>7</strong></td>
+                                        <td><span class="op-symbol-badge">==</span> <span class="op-symbol-badge">!=</span></td>
+                                        <td>Left to right</td>
+                                        <td>Relational equality matching</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>8</strong></td>
+                                        <td><span class="op-symbol-badge">&amp;</span> <span class="op-symbol-badge">^</span> <span class="op-symbol-badge">|</span></td>
+                                        <td>Left to right</td>
+                                        <td>Bitwise / Boolean logical Operations (AND, XOR, OR)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>9</strong></td>
+                                        <td><span class="op-symbol-badge">&amp;&amp;</span></td>
+                                        <td>Left to right</td>
+                                        <td>Logical Short-circuit AND</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>10</strong></td>
+                                        <td><span class="op-symbol-badge">||</span></td>
+                                        <td>Left to right</td>
+                                        <td>Logical Short-circuit OR</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>11</strong></td>
+                                        <td><span class="op-symbol-badge">?:</span></td>
+                                        <td>Right to left</td>
+                                        <td>Ternary conditional logic</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>12 (Lowest)</strong></td>
+                                        <td><span class="op-symbol-badge">=</span> <span class="op-symbol-badge">+=</span> <span class="op-symbol-badge">-=</span> <span class="op-symbol-badge">*=</span> <span class="op-symbol-badge">/=</span> <span class="op-symbol-badge">%=</span></td>
+                                        <td>Right to left</td>
+                                        <td>Assignment values operation</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: MASTERY ARENA ================= -->
+        <section id="arena-section" class="content-section" role="tabpanel" aria-labelledby="tab-arena">
+            <div class="section-title-wrapper">
+                <span class="section-tag">Interactive Games</span>
+                <h2 class="section-title">Mastery Arena: Operator Challenges</h2>
+            </div>
+
+            <!-- Dynamic Operator Category Select Dropdown -->
+            <div class="arena-selector-wrapper glass-card">
+                <label for="arena-category-select" class="arena-selector-label">🎯 Select Operator Category:</label>
+                <div class="arena-select-custom">
+                    <select id="arena-category-select" class="arena-select" aria-label="Select Java operator category to practice">
+                        <option value="arithmetic" selected>Arithmetic Operators ➕</option>
+                        <option value="relational">Relational Operators 🤝</option>
+                        <option value="logical">Logical Operators 🧠</option>
+                        <option value="unary">Unary Operators 🔢</option>
+                        <option value="bitwise">Bitwise Operators 🤖</option>
+                        <option value="ternary">Ternary Operator ❓</option>
+                        <option value="mixed">Mixed Challenge (Tricky Combo) 🌪️</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="arena-grid">
+                <!-- Arena column 1: Multiple Choice Quiz -->
+                <div class="glass-card arena-card" id="quiz-card">
+                    <div class="arena-card-header">
+                        <div class="arena-card-badge">🎯</div>
+                        <div class="arena-card-title">
+                            <h3>Operator MCQ Challenge</h3>
+                            <p>Assess your logical comprehension of compound expressions.</p>
+                        </div>
+                    </div>
+
+                    <div class="quiz-progress-bar-container">
+                        <div class="quiz-progress-bar" id="quiz-progress"></div>
+                    </div>
+
+                    <div class="quiz-question-box">
+                        <div class="quiz-question-num" id="quiz-q-num">Question 1 of 5</div>
+                        <div class="quiz-question-text" id="quiz-q-text">What will be the output of the following Java expression?</div>
+                        
+                        <div class="quiz-code-block" id="quiz-q-code">int a = 10;
+int b = 5;
+int result = a / b + a * b;</div>
+                    </div>
+
+                    <!-- Answers options -->
+                    <ul class="quiz-options-list" id="quiz-options">
+                        <!-- populated via app.js -->
+                    </ul>
+
+                    <!-- feedback box -->
+                    <div class="quiz-feedback-box" id="quiz-feedback">
+                        <strong>Feedback Title</strong>
+                        <span>Detailed feedback explanation.</span>
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button class="btn btn-primary" id="quiz-next-btn" disabled>Next Question ➔</button>
+                    </div>
+                </div>
+
+                <!-- Arena column 2: Fill in the Operator Puzzles -->
+                <div class="glass-card arena-card" id="puzzle-card">
+                    <div class="arena-card-header">
+                        <div class="arena-card-badge">🧩</div>
+                        <div class="arena-card-title">
+                            <h3>Code Puzzler</h3>
+                            <p>Complete code lines by selecting the appropriate Java operator.</p>
+                        </div>
+                    </div>
+
+                    <div class="puzzle-challenge-box">
+                        <div class="puzzle-instruction" id="puzzle-inst">Select correct operators to result in the goal state.</div>
+                        
+                        <div class="puzzle-target-output" id="puzzle-goal-box">
+                            Goal State Output: <strong id="puzzle-goal">result = 15</strong>
+                        </div>
+
+                        <div class="puzzle-code-template" id="puzzle-code-template">
+                            <!-- populated by app.js -->
+                        </div>
+                    </div>
+
+                    <!-- Option Chips -->
+                    <div class="puzzle-chips-container" id="puzzle-chips">
+                        <!-- chips populated by JS -->
+                    </div>
+
+                    <div class="sim-actions">
+                        <button class="btn btn-primary" id="puzzle-verify-btn">✔️ Verify Code Puzzle</button>
+                        <button class="btn btn-secondary" id="puzzle-reset-btn">🔄 Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --- BADGE UNLOCKED MODAL OVERLAY --- -->
+    <div class="badge-modal" id="badge-modal">
+        <div class="badge-modal-content">
+            <div class="badge-glow-ring">
+                <span class="badge-icon">👑</span>
+            </div>
+            <h2 class="badge-title text-gradient-accent">Java Operator Master</h2>
+            <p class="badge-desc">Congratulations! You successfully scored maximum points in all operators MCQs and completed the code structural puzzlers.</p>
+            <button class="btn btn-primary" id="badge-close-btn" style="width: 100%;">Awesome! Continue Exploring</button>
+        </div>
+    </div>
+
+    <!-- --- FOOTER --- -->
+    <footer class="footer">
+        <div class="container">
+            <p>Made with <span class="heart-icon">❤️</span> for Java Developers worldwide &copy; 2026 Java Mastery Portal</p>
+        </div>
+    </footer>
+
+    <!-- --- JS CONTROLLERS --- -->
+    <script src="app.js"></script>
+</body>
+</html>
